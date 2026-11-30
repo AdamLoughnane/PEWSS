@@ -5,6 +5,7 @@ export type FacultyMember = {
   // Leave image empty until a portrait is supplied; the page then shows the initials.
   image?: string;
   imagePosition?: string;
+  // Wrap book titles in *asterisks* to show them in italics.
   bio: string;
   profileUrl: string;
   photoSource?: string;
@@ -18,7 +19,7 @@ export const faculty: FacultyMember[] = [
     affiliation: "University of Galway",
     image: "/faculty/felix-o-murchadha.jpg",
     imagePosition: "50% 35%",
-    bio: "Felix Ó Murchadha is Professor of Philosophy at the University of Galway. His work explores phenomenology, selfhood, religion, and nature, drawing on thinkers including Heidegger and Merleau-Ponty. His books include The Fidelity of Reason: A Phenomenological Metaphysics of Self, Nature and Divinity, which brings questions of self and world into dialogue with metaphysics and religious experience.",
+    bio: "Felix Ó Murchadha is Professor of Philosophy at the University of Galway. His work explores phenomenology, selfhood, religion, and nature, drawing on thinkers including Heidegger and Merleau-Ponty. His books include *The Fidelity of Reason: A Phenomenological Metaphysics of Self, Nature and Divinity*, which brings questions of self and world into dialogue with metaphysics and religious experience.",
     profileUrl: "https://research.universityofgalway.ie/en/persons/felix-%C3%B3-murchadha/",
     photoSource: "https://felixomurchadha.com/about-felix-o-murchadha/",
     photoCredit: "Photo: Anne Weadick",
@@ -29,7 +30,7 @@ export const faculty: FacultyMember[] = [
     affiliation: "Michigan Technological University",
     image: "/faculty/scott-marratto.jpg",
     imagePosition: "50% 50%",
-    bio: "Scott Marratto is Associate Professor of Philosophy at Michigan Technological University. His research spans phenomenology, political philosophy, ethics, and the philosophy of science and technology. The author of The Intercorporeal Self: Merleau-Ponty on Subjectivity, he explores how subjectivity emerges through bodily movement, expression, and relations with others, alongside the spatial and material conditions of political life.",
+    bio: "Scott Marratto is Associate Professor of Philosophy at Michigan Technological University. His research spans phenomenology, political philosophy, ethics, and the philosophy of science and technology. The author of *The Intercorporeal Self: Merleau-Ponty on Subjectivity*, he explores how subjectivity emerges through bodily movement, expression, and relations with others, alongside the spatial and material conditions of political life.",
     profileUrl: "https://www.mtu.edu/humanities/department/faculty-staff/faculty/marratto/",
     photoSource: "https://www.mtu.edu/humanities/department/faculty-staff/faculty/marratto/",
     photoCredit: "Source: Michigan Tech",
@@ -51,7 +52,7 @@ export const faculty: FacultyMember[] = [
     affiliation: "Leiden University",
     image: "/faculty/jingjing-li.jpg",
     imagePosition: "50% 30%",
-    bio: "Jingjing Li is University Lecturer (Assistant Professor) in Chinese and Comparative Philosophy at Leiden University. Her research brings East Asian Buddhist philosophy, especially Chinese Yogācāra (“consciousness-only”) thought, into dialogue with phenomenology and feminist philosophy. She is the author of Comparing Husserl’s Phenomenology and Chinese Yogācāra in a Multicultural World: A Journey Beyond Orientalism.",
+    bio: "Jingjing Li is University Lecturer (Assistant Professor) in Chinese and Comparative Philosophy at Leiden University. Her research brings East Asian Buddhist philosophy, especially Chinese Yogācāra (“consciousness-only”) thought, into dialogue with phenomenology and feminist philosophy. She is the author of *Comparing Husserl’s Phenomenology and Chinese Yogācāra in a Multicultural World: A Journey Beyond Orientalism*.",
     profileUrl: "https://www.universiteitleiden.nl/en/staffmembers/jingjing-li",
   },
   {
@@ -82,7 +83,7 @@ export const faculty: FacultyMember[] = [
     affiliation: "University College Cork",
     image: "/faculty/silvia-ross.jpg",
     imagePosition: "50% 40%",
-    bio: "Silvia Ross is Professor of Italian at University College Cork. Her research centres on space, place, and identity in literature, particularly twentieth-century writing set in Tuscany, with further work on urban space and the body, landscape, and ecocriticism. She is the author of Tuscan Spaces: Literary Constructions of Place and co-founder of the Cross-disciplinary Approaches to Urban Space Network.",
+    bio: "Silvia Ross is Professor of Italian at University College Cork. Her research centres on space, place, and identity in literature, particularly twentieth-century writing set in Tuscany, with further work on urban space and the body, landscape, and ecocriticism. She is the author of *Tuscan Spaces: Literary Constructions of Place* and co-founder of the Cross-disciplinary Approaches to Urban Space Network.",
     profileUrl: "https://research.ucc.ie/en/persons/silvia-ross/",
   },
   {
@@ -91,7 +92,7 @@ export const faculty: FacultyMember[] = [
     affiliation: "University College Cork",
     image: "/faculty/adam-loughnane.jpg",
     imagePosition: "50% 0%",
-    bio: "Adam Loughnane is Senior Lecturer in Philosophy at University College Cork and Co-Director of the Irish Institute of Japanese Studies. His research connects European and Asian phenomenology and aesthetics, with particular interests in perception, movement, and artistic expression. He is the author of Nishida and Merleau-Ponty: Artistic Expression as “Motor-Perceptual Faith” and General Editor of the Journal of Aesthetics and Phenomenology.",
+    bio: "Adam Loughnane is Senior Lecturer in Philosophy at University College Cork and Co-Director of the Irish Institute of Japanese Studies. His research connects European and Asian phenomenology and aesthetics, with particular interests in perception, movement, and artistic expression. He is the author of *Nishida and Merleau-Ponty: Artistic Expression as “Motor-Perceptual Faith”* and *Phenomenology of Tea: A Dialogue on Japanese Aesthetics*, and General Editor of the Journal of Aesthetics and Phenomenology.",
     profileUrl: "https://research.ucc.ie/en/persons/adam-loughnane/",
     photoSource: "https://research.ucc.ie/en/persons/adam-loughnane/",
     photoCredit: "Source: University College Cork",

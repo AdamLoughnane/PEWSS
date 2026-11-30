@@ -12,6 +12,13 @@ export const metadata: Metadata = {
   description: "Meet the faculty of (non)Self and Space: Felix Ó Murchadha, Scott Marratto, Yukiko Kuwayama, Jingjing Li, Jason Dockstader, Alessandro Salice, Silvia Ross, and Adam Loughnane. Cork, 26–29 May 2027.",
 };
 
+// Text between *asterisks* (book titles) is shown in italics.
+function withItalics(text: string) {
+  return text.split(/(\*[^*]+\*)/).map((part, index) =>
+    part.startsWith("*") && part.endsWith("*") ? <em key={index}>{part.slice(1, -1)}</em> : part,
+  );
+}
+
 export default function FacultyPage() {
   return (
     <div className={`${styles.home} ${styles.applicationPage}`}>
@@ -53,7 +60,7 @@ export default function FacultyPage() {
                 <h2 id={`${member.id}-name`}>{member.name}</h2>
                 <p className={facultyStyles.affiliation}>{member.affiliation}</p>
               </div>
-              <p className={facultyStyles.bio}>{member.bio}</p>
+              <p className={facultyStyles.bio}>{withItalics(member.bio)}</p>
               <a className={facultyStyles.profileLink} href={member.profileUrl} aria-label={`Academic profile: ${member.name}`}>
                 Academic profile <span aria-hidden="true">↗</span>
               </a>
