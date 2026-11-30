@@ -47,6 +47,15 @@ export const faculty: FacultyMember[] = [
     photoCredit: "Source: KOIAS, Kobe University",
   },
   {
+    id: "silvia-ross",
+    name: "Silvia Ross",
+    affiliation: "University College Cork",
+    image: "/faculty/silvia-ross.jpg",
+    imagePosition: "50% 40%",
+    bio: "Silvia Ross is Professor of Italian at University College Cork. Her research centres on space, place, and identity in literature, particularly twentieth-century writing set in Tuscany, with further work on urban space and the body, landscape, and ecocriticism. She is the author of *Tuscan Spaces: Literary Constructions of Place* and co-founder of the Cross-disciplinary Approaches to Urban Space Network.",
+    profileUrl: "https://research.ucc.ie/en/persons/silvia-ross/",
+  },
+  {
     id: "jingjing-li",
     name: "Jingjing Li",
     affiliation: "Leiden University",
@@ -76,15 +85,6 @@ export const faculty: FacultyMember[] = [
     profileUrl: "https://research.ucc.ie/en/persons/alessandro-salice/",
     photoSource: "https://research.ucc.ie/en/persons/alessandro-salice/",
     photoCredit: "Source: University College Cork",
-  },
-  {
-    id: "silvia-ross",
-    name: "Silvia Ross",
-    affiliation: "University College Cork",
-    image: "/faculty/silvia-ross.jpg",
-    imagePosition: "50% 40%",
-    bio: "Silvia Ross is Professor of Italian at University College Cork. Her research centres on space, place, and identity in literature, particularly twentieth-century writing set in Tuscany, with further work on urban space and the body, landscape, and ecocriticism. She is the author of *Tuscan Spaces: Literary Constructions of Place* and co-founder of the Cross-disciplinary Approaches to Urban Space Network.",
-    profileUrl: "https://research.ucc.ie/en/persons/silvia-ross/",
   },
   {
     id: "adam-loughnane",
