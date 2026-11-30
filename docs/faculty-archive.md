@@ -1,5 +1,7 @@
 # Faculty page archive
 
+> **Restored on 30 November 2026** at the user's request, with Jingjing Li (Leiden) and Silvia Ross (UCC) added. The notes below are kept for history.
+
 Archived on 5 November 2026 at the user's request. Wait until at least two more invitees have confirmed and the user asks to publish the profiles again. Do not automatically restore them as part of other website work.
 
 The public `/faculty` page and homepage faculty teaser have returned to their pre-profile wording, “Faculty announcements coming soon”. Portrait files have also been removed from the current public assets.
