@@ -52,11 +52,11 @@ Original images are retained locally and served through Next.js Image optimisati
 
 - Academic profile, title and research summary: https://www.universiteitleiden.nl/en/staffmembers/jingjing-li
 - Publications (including the Bloomsbury monograph, 2022): https://www.universiteitleiden.nl/en/staffmembers/jingjing-li/publications
-- Portrait: **not yet supplied.** The page shows her initials. Add a photo the faculty member provides as `public/faculty/jingjing-li.jpg`, then set `image`, `imagePosition`, `photoSource` and `photoCredit` in `app/faculty/faculty.ts`.
+- Portrait: supplied by Adam on 30 November 2026 (`public/faculty/jingjing-li.jpg`, 200 × 250, converted to JPEG, not cropped). No public photo credit shown.
 
 ## Silvia Ross — University College Cork (added 30 November 2026)
 
 - Academic profile (“Professor in Italian”): https://research.ucc.ie/en/persons/silvia-ross/
 - Research profile with interests and books (space, place and identity; urban space; Tuscan Spaces, 2010): https://research.ucc.ie/researchprofiles/A017/sross
-- Portrait: **not yet supplied.** Same steps as above, using `public/faculty/silvia-ross.jpg`.
+- Portrait: supplied by Adam on 30 November 2026 (`public/faculty/silvia-ross.jpg`; the 2048 × 1365 original was cropped to the 17:22 portrait frame and resized to 680 × 880). No public photo credit shown.
 - Head of School role deliberately omitted from the bio, because its current status was not confirmed.

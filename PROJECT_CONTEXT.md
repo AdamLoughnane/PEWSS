@@ -356,3 +356,4 @@ Adam confirmed he saved the existing PEWSS-scoped token. Prepared the Add Enviro
 
 At Adam's request the archived faculty profiles were restored from commit `77d09b8` (faculty files only; the later homepage, analytics and admin work were preserved) and two newly confirmed faculty were added: **Jingjing Li** (Leiden University) and **Silvia Ross** (University College Cork). Their bios are editorial paraphrases of their university profiles, not faculty-approved copy; sources are in `docs/faculty-sources.md`. No portraits were downloaded for the new entries: the page shows their initials until Adam supplies photos. The homepage teaser again names all eight faculty and links to **Meet the faculty**. The faculty page footer now uses `info@pewss.org`.
 
+Later on 30 November Adam supplied portraits for Jingjing Li and Silvia Ross; they replace the initials placeholders (see `docs/faculty-sources.md`).
