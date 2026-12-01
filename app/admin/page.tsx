@@ -17,6 +17,7 @@ export default async function AdminPage({
   if (!adminConfigured()) return <AdminLogin configured={false} />;
   if (!(await administrator())) return <AdminLogin configured />;
   const params = await searchParams;
+  const deleted = params.view === "deleted";
   const q =
     typeof params.q === "string"
       ? params.q
@@ -38,7 +39,7 @@ export default async function AdminPage({
   let counts: number[] = [];
   let failed = false;
   try {
-    ({ applicants, count, counts } = await listApplicants(q, status, page));
+    ({ applicants, count, counts } = await listApplicants(q, status, page, deleted));
   } catch { failed = true; }
   // Hidden until the passkey table exists in the database.
   let passkeys: number | null = null;
@@ -46,19 +47,20 @@ export default async function AdminPage({
     passkeys = (await query<{ n: number }>("select count(*)::int as n from public.pewss_auth_passkey")).rows[0]?.n ?? 0;
   } catch { passkeys = null; }
   const pageUrl = (p: number) =>
-    `/admin?${new URLSearchParams({ q, status, page: String(p) })}`;
+    `/admin?${new URLSearchParams({ q, status, page: String(p), ...(deleted ? { view: "deleted" } : {}) })}`;
   return (
     <>
       <AdminNavigation current="applications" />
       <div className={styles.top}>
         <div>
           <p className={styles.subtitle}>PEWSS 2027 · (non)Self and Space</p>
-          <h1 className={styles.title}>Applications</h1>
+          <h1 className={styles.title}>{deleted ? "Deleted applications" : "Applications"}</h1>
           <p className={styles.subtitle}>
-            Review submissions and send each applicant your decision.
+            {deleted ? "Open an entry to restore it. Deleted entries are excluded from applicant totals." : "Review submissions and send each applicant your decision."}
           </p>
         </div>
         <div className={styles.actions}>
+          <Link href={deleted ? "/admin" : "/admin?view=deleted"} className={styles.button}>{deleted ? "Back to applications" : "Deleted applications"}</Link>
           <Link href="/admin/import" className={styles.button}>
             Import earlier application
           </Link>
@@ -66,6 +68,7 @@ export default async function AdminPage({
           <SignOut />
         </div>
       </div>
+      {params.changed === "deleted" && <p role="status" className={styles.notice}>Application moved to Deleted applications. You can restore it there. No email was sent.</p>}
       {failed ? (
         <p role="alert" className={styles.notice}>
           Applications could not be loaded. Please refresh the page. No
@@ -83,7 +86,8 @@ export default async function AdminPage({
               ),
             )}
           </div>
-          <form key={JSON.stringify([q, status])} className={styles.filters}>
+          <form key={JSON.stringify([q, status, deleted])} className={styles.filters}>
+            {deleted && <input type="hidden" name="view" value="deleted" />}
             <label>
               Search applicants
               <input
@@ -104,7 +108,7 @@ export default async function AdminPage({
             <button className={`${styles.button} ${styles.primary}`}>
               Search
             </button>
-            <Link className={styles.button} href="/admin">
+            <Link className={styles.button} href={deleted ? "/admin?view=deleted" : "/admin"}>
               Reset
             </Link>
           </form>
@@ -155,7 +159,7 @@ export default async function AdminPage({
                         </span>
                       </td>
                       <td>
-                        <Link href={`/admin/${a.id}`}>Review →</Link>
+                        <Link href={`/admin/${a.id}`}>{deleted ? "View / restore →" : "Review →"}</Link>
                       </td>
                     </tr>
                   ))}
@@ -167,12 +171,12 @@ export default async function AdminPage({
               <h2>
                 {q || status
                   ? "No matching applications"
-                  : "No applications yet"}
+                  : deleted ? "No deleted applications" : "No applications yet"}
               </h2>
               <p className={styles.subtitle}>
                 {q || status
                   ? "Try another search or status."
-                  : "New submissions will appear here. Earlier emailed applications need to be imported."}
+                  : deleted ? "Entries you delete will appear here and can be restored." : "New submissions will appear here. Earlier emailed applications need to be imported."}
               </p>
             </div>
           )}

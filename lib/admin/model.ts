@@ -28,6 +28,7 @@ export type ApplicantSummary = {
   created_at: string;
   status: "pending" | DecisionKind;
   notification_sent: boolean;
+  deleted_at: string | null;
 };
 export function isAdministrator(
   user: { id: string; email?: string; emailVerified?: boolean } | null,

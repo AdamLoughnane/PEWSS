@@ -135,7 +135,7 @@ test("database blocks public access and serialises decisions with safe retry lim
         "utf8",
       ),
     );
-    for (const file of ["002_auth.sql", "003_access.sql", "004_passkey.sql"]) {
+    for (const file of ["002_auth.sql", "003_access.sql", "004_passkey.sql", "005_application_trash.sql"]) {
       await db.exec(await readFile(new URL("../database/migrations/" + file, import.meta.url), "utf8"));
     }
     await db.query(
@@ -150,6 +150,7 @@ test("database blocks public access and serialises decisions with safe retry lim
         db.query("select public.pewss_auth_limit('test',60,1)"),
       );
       await assert.rejects(db.query("select * from public.pewss_auth_passkey"));
+      await assert.rejects(db.query("select public.pewss_set_application_deleted($1,true,$2)", [id, actor]));
       await db.exec("reset role");
     }
     await db.exec("set role pewss_app");
@@ -165,7 +166,18 @@ test("database blocks public access and serialises decisions with safe retry lim
           [id, outcome, subject, "Body", decision.sender, actor, lease],
         )
       ).rows[0].result;
+    const trash = async (deleted) => (await db.query("select public.pewss_set_application_deleted($1,$2,$3) as result", [id,deleted,actor])).rows[0].result;
+    assert.equal(await trash(true), "ok");
+    const deletedAt = (await db.query("select deleted_at from public.pewss_applications where id=$1", [id])).rows[0].deleted_at;
+    assert.ok(deletedAt);
+    assert.equal((await claim()).result, "missing");
+    assert.equal(await trash(true), "ok");
+    assert.deepEqual((await db.query("select deleted_at from public.pewss_applications where id=$1", [id])).rows[0].deleted_at, deletedAt);
+    assert.equal(await trash(false), "ok");
+    assert.equal(await trash(false), "ok");
+    assert.equal((await db.query("select deleted_at,deleted_by from public.pewss_applications where id=$1", [id])).rows[0].deleted_at, null);
     const first = await claim();
+    assert.equal(await trash(true), "busy");
     assert.equal(first.result, "claimed");
     assert.equal(first.decision.recipient, "applicant@example.com");
     assert.equal((await claim("rejected")).result, "busy");
@@ -173,6 +185,7 @@ test("database blocks public access and serialises decisions with safe retry lim
       "update public.pewss_decisions set lease_until=now()-interval '1 minute',state='uncertain'",
     );
     assert.equal((await claim("rejected")).result, "immutable");
+    assert.equal(await trash(true), "busy");
     const retry = await claim();
     assert.equal(retry.decision.id, first.decision.id);
     await db.query(
@@ -190,6 +203,26 @@ test("database blocks public access and serialises decisions with safe retry lim
         .status,
       "accepted",
     );
+    assert.equal(await trash(true), "ok");
+    assert.equal((await claim()).result, "missing");
+    assert.equal(await trash(false), "ok");
+    assert.equal((await claim()).result, "sent");
+    assert.equal((await db.query("select count(*)::int as n from public.pewss_decisions")).rows[0].n, 1);
+    const dbStub = `data:text/javascript,${encodeURIComponent("export const query = (...args) => globalThis.__trashTestDb.query(...args);")}`;
+    globalThis.__trashTestDb = db;
+    try {
+      const { listApplicants } = await import(await moduleUrl("../lib/admin/applications.ts", { 'import "server-only";': "", '"./database"': JSON.stringify(dbStub) }));
+      assert.equal((await listApplicants("", "", 1)).count, 1);
+      await trash(true);
+      assert.deepEqual((await listApplicants("", "", 1)).counts, [0,0,0,0]);
+      assert.equal((await listApplicants("", "", 1)).count, 0);
+      const removed = await listApplicants("Test", "accepted", 1, true);
+      assert.equal(removed.count, 1);
+      assert.equal(removed.applicants[0].id, id);
+      await trash(false);
+      assert.equal((await listApplicants("", "", 1, true)).count, 0);
+      assert.deepEqual((await listApplicants("", "", 1)).counts, [1,0,1,0]);
+    } finally { delete globalThis.__trashTestDb; }
     const rate = async () =>
       (
         await db.query(

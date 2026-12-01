@@ -50,7 +50,7 @@ For ongoing backups use `pg_dump` with a direct owner connection and protect the
 
 ## Application and decision behaviour
 
-When storage is enabled, submission validation runs first, then the application is saved before attempting its notification email. If saving fails, no email is sent and the applicant receives a retry message. If only the organiser notification fails, the applicant still receives confirmation because the record is safely in the dashboard. The review page identifies an unconfirmed organiser notification. The original fixed organiser recipient and photograph consent rules are preserved.
+When storage is enabled, submission validation runs first, then the application is saved before attempting its notification email. If saving fails, no email is sent and the applicant receives a retry message. If only the organiser notification fails, the applicant still receives confirmation because the record is safely in the dashboard. The review page identifies an unconfirmed organiser notification. New application notifications go to both info@pewss.org and adam.loughnane@ucc.ie. Photograph consent rules are preserved; the public contact and decision-email Reply-To remain info@pewss.org.
 
 The dashboard lists 50 records per page, with name/email/institution search and pending/accepted/rejected filters. Each review page shows all responses and private photo. Accept and Reject prepare editable email drafts. The organiser must review the recipient, subject and body and explicitly confirm sending. The API takes the recipient from the stored application, never from a submitted recipient field.
 
@@ -72,3 +72,9 @@ If a decision needs correction after it is sent, handle that explicitly with the
 Tests cover application validation/persistence, private database permissions, immutable decisions and bounded retries, import parsing, organiser-only access, OTP expiry/replay/attempt limits, secure sessions and logout. Email delivery is mocked in automated tests. A separate pre-cutover check exercised real Neon pooled connections and database-backed authentication without sending mail. See PROJECT_CONTEXT.md for the final live checks.
 
 References: [Neon connections](https://neon.com/docs/connect/connection-pooling), [Better Auth email codes](https://better-auth.com/docs/plugins/email-otp), [Resend idempotency](https://resend.com/docs/dashboard/emails/idempotency-keys).
+
+## Delete and restore applications — 1 December 2026
+
+Open an applicant's review page and choose **Delete application**, then **Confirm deletion**. This moves the entry out of the active list and applicant totals. **Deleted applications** at the top of `/admin` opens the separate searchable, paginated list; open an entry there to restore it. Deletion is recoverable: responses, photographs, status and sent-decision records remain private and intact. It does not erase previously sent emails or alter historical website analytics. No applicant email is sent when deleting or restoring. There is no permanent-purge option.
+
+Migration `005_application_trash.sql` must run before deploying the new code. It adds `deleted_at` and `deleted_by`, a server-role-only deletion function, and a deleted-record check in the existing decision-claim function. It uses the same application row lock as decision sending: an in-progress or uncertain decision blocks deletion, even after its lease expires. Restore preserves the existing decision, so it cannot cause a second decision email. Stale pages cannot send decisions for deleted entries. The API requires the existing administrator identity, same-origin request, a valid application ID and explicit confirmation; the actor comes from the authenticated session.

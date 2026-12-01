@@ -73,6 +73,7 @@
   align-items: flex-start;
   margin-top: 22px;
 }
+.danger { color: #823c33; border-color: #823c33; margin-top: 16px; }
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);

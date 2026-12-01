@@ -4,7 +4,7 @@ import { query } from "./database";
 import type { Application, ApplicationStore } from "../applications";
 import type { ApplicantSummary, Decision } from "./model";
 export const summaryColumns =
-  "id,reference,name,email,institution,career_stage,country,created_at,status,notification_sent";
+  "id,reference,name,email,institution,career_stage,country,created_at,status,notification_sent,deleted_at";
 export type Applicant = ApplicantSummary & {
   responses: Omit<Application, "photo">;
   source: string;
@@ -34,14 +34,14 @@ export function applicationStore(imported?: {
     },
   };
 }
-export async function listApplicants(q: string, status: string, page: number) {
-  const filter = `where ($1::text='' or name ilike $3 or email ilike $3 or institution ilike $3) and ($2::text='' or status=$2)`;
-  const values = [q, status, `%${q.replace(/[\\%_]/g, "\\$&")}%`];
+export async function listApplicants(q: string, status: string, page: number, deleted = false) {
+  const filter = `where (deleted_at is not null)=$4 and ($1::text='' or name ilike $3 or email ilike $3 or institution ilike $3) and ($2::text='' or status=$2)`;
+  const values = [q, status, `%${q.replace(/[\\%_]/g, "\\$&")}%`, deleted];
   const [records, count, totals] = await Promise.all([
-    query<ApplicantSummary>(`select ${summaryColumns} from public.pewss_applications ${filter} order by created_at desc,id limit 50 offset $4`, [...values,(page-1)*50]),
+    query<ApplicantSummary>(`select ${summaryColumns} from public.pewss_applications ${filter} order by created_at desc,id limit 50 offset $5`, [...values,(page-1)*50]),
     query(`select count(*)::int as count from public.pewss_applications ${filter}`,values),
     query(`select count(*)::int as total, count(*) filter(where status='pending')::int as pending,
-      count(*) filter(where status='accepted')::int as accepted, count(*) filter(where status='rejected')::int as rejected from public.pewss_applications`),
+      count(*) filter(where status='accepted')::int as accepted, count(*) filter(where status='rejected')::int as rejected from public.pewss_applications where deleted_at is null`),
   ]);
   const t=totals.rows[0];
   return {applicants:records.rows,count:count.rows[0].count as number,counts:[t.total,t.pending,t.accepted,t.rejected] as number[]};

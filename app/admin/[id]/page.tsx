@@ -6,6 +6,7 @@ import { getApplicant } from "../../../lib/admin/applications";
 import { UUID } from "../../../lib/admin/model";
 import { SignOut } from "../login-form";
 import { DecisionForm } from "./decision-form";
+import { TrashForm } from "./trash-form";
 import styles from "../admin.module.css";
 export default async function ApplicantPage({
   params,
@@ -39,6 +40,7 @@ export default async function ApplicantPage({
         </div>
         <SignOut />
       </div>
+      {a.deleted_at && <p className={styles.notice}>This application is deleted and excluded from applicant totals. Restore it below to review a decision.</p>}
       {!a.notification_sent && (
         <p className={styles.notice}>
           This application is safely stored here. The organiser’s notification
@@ -103,13 +105,16 @@ export default async function ApplicantPage({
             <p className={styles.response}>{responses.statement}</p>
           </section>
         </div>
-        <DecisionForm
+        <div>
+        {!a.deleted_at && <DecisionForm
           id={id}
           name={a.name}
           email={a.email}
           decision={decision}
           expired={expired}
-        />
+        />}
+        <TrashForm key={`${id}-${Boolean(a.deleted_at)}`} id={id} name={a.name} deleted={Boolean(a.deleted_at)} />
+        </div>
       </div>
     </>
   );

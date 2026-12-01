@@ -1,5 +1,5 @@
 export const CONTACT_EMAIL = "info@pewss.org";
-export const APPLICATION_RECIPIENT = CONTACT_EMAIL;
+export const APPLICATION_RECIPIENTS = [CONTACT_EMAIL, "adam.loughnane@ucc.ie"];
 export const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
 export const MAX_REQUEST_BYTES = MAX_PHOTO_BYTES + 128 * 1024;
 
@@ -119,7 +119,7 @@ export function buildApplicationEmail(application: Application, from: string, re
   ];
   return {
     from,
-    to: [APPLICATION_RECIPIENT],
+    to: [...APPLICATION_RECIPIENTS],
     reply_to: application.email,
     subject: `PEWSS 2027 application: ${application.name}`,
     text: `PEWSS 2027 - (non)Self and Space\n\n${fields.map(([label, value]) => `${label}\n${value}`).join("\n\n")}`,
