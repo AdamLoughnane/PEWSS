@@ -7,9 +7,33 @@ import facultyStyles from "./faculty.module.css";
 import { faculty } from "./faculty";
 import { CONTACT_EMAIL } from "../../lib/applications";
 
+const facultyDescription = "Meet the faculty of (non)Self and Space: Felix Ó Murchadha, Scott Marratto, Yukiko Kuwayama, Silvia Ross, Jingjing Li, Jason Dockstader, Alessandro Salice, and Adam Loughnane. Cork, 26–29 May 2027.";
+// Preview image shown when the page is shared in chats and social media.
+const facultyPreview = {
+  url: "/og/faculty.jpg",
+  width: 1200,
+  height: 630,
+  alt: "The eight PEWSS 2027 faculty members, with their names, beside the heading Faculty.",
+};
+
 export const metadata: Metadata = {
+  metadataBase: new URL("https://pewss.org"),
   title: "Faculty — PEWSS 2027",
-  description: "Meet the faculty of (non)Self and Space: Felix Ó Murchadha, Scott Marratto, Yukiko Kuwayama, Jingjing Li, Jason Dockstader, Alessandro Salice, Silvia Ross, and Adam Loughnane. Cork, 26–29 May 2027.",
+  description: facultyDescription,
+  openGraph: {
+    title: "Faculty — PEWSS 2027",
+    description: facultyDescription,
+    url: "/faculty",
+    siteName: "PEWSS",
+    type: "website",
+    images: [facultyPreview],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Faculty — PEWSS 2027",
+    description: facultyDescription,
+    images: [facultyPreview],
+  },
 };
 
 // Text between *asterisks* (book titles) is shown in italics.
