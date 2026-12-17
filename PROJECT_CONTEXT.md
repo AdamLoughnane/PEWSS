@@ -375,3 +375,7 @@ Deployment `FDbxhqrqvAwmKMsSxaJ6rKU91xPL` completed successfully for commit `fba
 ## Faculty link preview — 15 December 2026
 
 Shared links to `/faculty` showed only Felix Ó Murchadha's portrait, because the page had no preview image and chat apps took the first photo. Added `public/og/faculty.jpg` (1200 × 630: the heading, theme, dates and all eight portraits with names, in page order) as the page's Open Graph and Twitter image, with `metadataBase` set to https://pewss.org. Regenerate the image if the faculty list or order changes. Chat apps cache previews, so older shares may keep the old picture for a while.
+
+## Acceptance email ECTS note — 17 December 2026
+
+At Adam's request the acceptance template (`decisionTemplate` in `lib/admin/model.ts`) now includes: “Participants who complete the module requirements will receive a University College Cork transcript awarding ECTS graduate credit. While most institutions accept such credit towards degree requirements, UCC cannot guarantee this; please confirm recognition with your home institution in advance.” Decisions remain manual and editable before sending; already-sent emails are unaffected.
