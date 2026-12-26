@@ -383,3 +383,5 @@ At Adam's request the acceptance template (`decisionTemplate` in `lib/admin/mode
 ## Eligibility and credit wording — 26 December 2026
 
 At Adam's request the homepage (About section, at-a-glance cards, FAQs) and the Practical Information page now state that the Summer School is open for participation and ECTS credit to graduate students and final-year undergraduates, that credit is awarded by University College Cork, and that participants must check with their home institutions whether it counts towards their degree requirements. "Graduate credit" wording on those pages became "ECTS credit". Credit allocation, attendance and assessment requirements remain unconfirmed. The Apply page intro now includes final-year undergraduates, and the application form's career-stage menu has a new first option, **Final-year undergraduate** (stored as plain text; existing applications are unaffected).
+
+The application form's section 04 heading is now **ECTS credit** (was "Graduate credit").

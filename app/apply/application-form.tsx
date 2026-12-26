@@ -154,7 +154,7 @@ export function ApplicationForm({ enabled, stored = false }: { enabled: boolean;
         {hasPhoto && <div className={styles.field}><label className={styles.checkbox} htmlFor="photoConsent"><input ref={photoConsentInput} type="checkbox" id="photoConsent" name="photoConsent" value="yes" required aria-invalid={Boolean(errors.photoConsent)} aria-describedby={errors.photoConsent ? "photoConsent-error" : undefined} /><span>I give permission for the organising team to use this photograph with my application. It will not be published without separate permission.</span></label>{errors.photoConsent && <p id="photoConsent-error" className={styles.error}>{errors.photoConsent}</p>}</div>}
       </fieldset>
       <fieldset disabled={pending} className={styles.group}>
-        <legend><span>04</span> Graduate credit</legend>
+        <legend><span>04</span> ECTS credit</legend>
         <div className={styles.field}><label htmlFor="ects">Are you interested in ECTS credit?</label><p id="ects-hint" className={styles.hint}>Credit arrangements and requirements will be confirmed separately.</p><select id="ects" name="ects" required defaultValue="" aria-invalid={Boolean(errors.ects)} aria-describedby={`ects-hint${errors.ects ? " ects-error" : ""}`}><option value="" disabled>Select an option</option>{creditChoices.map((choice) => <option key={choice}>{choice}</option>)}</select>{errors.ects && <p id="ects-error" className={styles.error}>{errors.ects}</p>}</div>
       </fieldset>
       <fieldset disabled={pending} className={styles.group}>
