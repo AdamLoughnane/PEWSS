@@ -52,6 +52,11 @@ export default function Home() {
               <Link href="/apply" className={`${styles.button} ${styles.goldButton}`}>Apply <span aria-hidden="true">→</span></Link>
               <a href="#about" className={`${styles.button} ${styles.outlineButton}`}>Learn more <span aria-hidden="true">↓</span></a>
             </div>
+            <a href="#credit" className={styles.heroNotice}>
+              <span className={styles.heroNoticeLabel}>Open to</span>
+              <span className={styles.heroNoticeTitle}>Graduate students &amp;<br />final-year undergraduates</span>
+              <span className={styles.heroNoticeMeta}>ECTS credit available · Apply by 1 Feb 2027</span>
+            </a>
           </div>
           <a href="#about" className={styles.scrollCue}><span>Explore the summer school</span><span aria-hidden="true">↓</span></a>
         </section>
