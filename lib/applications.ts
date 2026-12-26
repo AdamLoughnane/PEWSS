@@ -3,7 +3,7 @@ export const APPLICATION_RECIPIENTS = [CONTACT_EMAIL, "adam.loughnane@ucc.ie"];
 export const MAX_PHOTO_BYTES = 2 * 1024 * 1024;
 export const MAX_REQUEST_BYTES = MAX_PHOTO_BYTES + 128 * 1024;
 
-export const careerStages = ["MA student", "PhD student", "Early-career researcher", "Practitioner", "Other"] as const;
+export const careerStages = ["Final-year undergraduate", "MA student", "PhD student", "Early-career researcher", "Practitioner", "Other"] as const;
 export const creditChoices = ["Yes", "No", "Not sure yet"] as const;
 
 export const textFields = {
