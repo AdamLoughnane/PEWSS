@@ -42,7 +42,7 @@ export default function PracticalInformationPage() {
           <div className={styles.sectionHeading}><span className={styles.number} aria-hidden="true">01</span><h2 id="fees-title">Fees &amp; what’s included</h2></div>
           <div className={styles.feeOptions}>
             <article><h3>Without ECTS credit</h3><p className={styles.price}>€150<span>per participant</span></p><p>For participants attending the Summer School without seeking academic credit.</p></article>
-            <article><h3>Seeking ECTS credit</h3><p className={styles.price}>€250<span>per participant</span></p><p>For participants seeking graduate ECTS credit. Credit requirements will be confirmed separately.</p></article>
+            <article><h3>Seeking ECTS credit</h3><p className={styles.price}>€250<span>per participant</span></p><p>For graduate students and final-year undergraduates seeking ECTS credit from University College Cork. Credit requirements will be confirmed separately.</p></article>
           </div>
           <div className={styles.included}><h3>Included in both fees</h3><ul><li>Teaching</li><li>Refreshments</li><li>Meals</li><li>Reception</li><li>Excursions</li></ul></div>
           <p className={styles.note}>Accommodation and travel are separate from the participation fee. Details of meals, the reception and excursions will be shared with the programme.</p>
@@ -68,7 +68,7 @@ export default function PracticalInformationPage() {
 
         <section id="ects" className={styles.row} aria-labelledby="ects-title">
           <div className={styles.sectionHeading}><span className={styles.number} aria-hidden="true">04</span><h2 id="ects-title">ECTS credit</h2></div>
-          <div className={styles.copy}><p>The participation fee for those seeking graduate ECTS credit is €250. Please indicate your interest in credit on the application form.</p><p>The number of credits, eligibility, attendance and assessment requirements, and recognition arrangements will be confirmed here.</p></div>
+          <div className={styles.copy}><p>The Summer School is open for participation and ECTS credit to graduate students and final-year undergraduates. Credit is awarded by University College Cork, but whether it counts towards your degree is decided by your home institution: please check with them before applying.</p><p>The participation fee for those seeking ECTS credit is €250. Please indicate your interest in credit on the application form.</p><p>The number of credits and the attendance and assessment requirements will be confirmed here.</p></div>
         </section>
 
         <section className={styles.row} aria-labelledby="payment-title">

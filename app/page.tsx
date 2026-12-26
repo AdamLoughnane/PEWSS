@@ -65,6 +65,7 @@ export default function Home() {
                 <div className={styles.introCopy}>
                   <p>The Phenomenology East and West Summer School brings Western phenomenology into dialogue with Asian philosophical traditions to rethink the relationship between self and space.</p>
                   <p>Over four days of student presentations, lectures, and intensive close-reading groups, participants will explore how these traditions challenge fixed notions of selfhood and space—and what other ways of seeing, inhabiting, and understanding might emerge.</p>
+                  <p>The Summer School is open to graduate students and final-year undergraduates, who may take part with or without ECTS credit. Credit is awarded by University College Cork; please check with your home institution whether it can count towards your degree requirements.</p>
                 </div>
               </div>
             </div>
@@ -101,8 +102,8 @@ export default function Home() {
             <div className={`${styles.container} ${styles.factsGrid}`}>
               <article><h3>International specialists</h3><p>Scholars in phenomenology and Asian philosophical traditions, bringing different approaches to selfhood and space into conversation.</p></article>
               <article><h3>Small groups</h3><p>Intensive close reading and discussion with faculty and peers, exploring how texts reshape our understanding of self and world.</p></article>
-              <article><h3>Graduate credit</h3><p>A graduate ECTS credit opportunity for eligible participants. Requirements and conditions will be published here.</p><a href="#credit">About ECTS <span aria-hidden="true">↗</span></a></article>
-              <article><h3>For whom</h3><p>MA and PhD students, early-career researchers, and practitioners whose work engages selfhood, non-self, space, and embodied experience.</p></article>
+              <article><h3>ECTS credit</h3><p>ECTS credit from University College Cork for graduate students and final-year undergraduates. Please check with your home institution whether it counts towards your degree.</p><a href="#credit">About ECTS <span aria-hidden="true">↗</span></a></article>
+              <article><h3>For whom</h3><p>MA and PhD students, final-year undergraduates, early-career researchers, and practitioners whose work engages selfhood, non-self, space, and embodied experience.</p></article>
             </div>
           </section>
 
@@ -122,7 +123,7 @@ export default function Home() {
                 <p className={styles.eyebrow}>04 / Essay competition</p>
                 <h2>From Summer School<br />to publication</h2>
                 <p>The best student essay will be selected for publication in the <em>Journal of Aesthetics and Phenomenology</em>, offering an opportunity to develop your work for an international audience.</p>
-                <details className={styles.disclosure}><summary>About the essay prize <span aria-hidden="true">+</span></summary><div className={styles.disclosureBody}><p>Competition eligibility, submission requirements, judging details, and deadlines will be published before entries open. Entry to the prize will be separate from submitting work for graduate credit.</p></div></details>
+                <details className={styles.disclosure}><summary>About the essay prize <span aria-hidden="true">+</span></summary><div className={styles.disclosureBody}><p>Competition eligibility, submission requirements, judging details, and deadlines will be published before entries open. Entry to the prize will be separate from submitting work for ECTS credit.</p></div></details>
               </article>
               <article id="faculty">
                 <p className={styles.eyebrow}>05 / Faculty</p>
@@ -145,8 +146,8 @@ export default function Home() {
             <div className={`${styles.container} ${styles.creditGrid}`}>
               <div><p className={styles.eyebrow}>07 / Taking part</p><h2 id="credit-title">Bring your questions.<br />Find new directions.</h2></div>
               <div className={styles.creditDetails}>
-                <details open className={styles.faq}><summary>Who is the Summer School for?<span aria-hidden="true">+</span></summary><p>MA and PhD students, early-career researchers, artists, architects, performers, and other practitioners whose work engages selfhood, non-self, space, or embodied experience. The school welcomes an interdisciplinary conversation across philosophical traditions.</p></details>
-                <details className={styles.faq}><summary>Can I receive graduate credit?<span aria-hidden="true">+</span></summary><p>Graduate ECTS credit is planned for eligible participants. The credit allocation, assessment, attendance requirements, and recognition arrangements will be confirmed separately. You can indicate your interest in credit on the application form.</p></details>
+                <details open className={styles.faq}><summary>Who is the Summer School for?<span aria-hidden="true">+</span></summary><p>MA and PhD students, final-year undergraduates, early-career researchers, artists, architects, performers, and other practitioners whose work engages selfhood, non-self, space, or embodied experience. The school welcomes an interdisciplinary conversation across philosophical traditions.</p></details>
+                <details className={styles.faq}><summary>Can I receive ECTS credit?<span aria-hidden="true">+</span></summary><p>Yes. Graduate students and final-year undergraduates can take the Summer School for ECTS credit, awarded by University College Cork. Please check with your home institution whether the credit can count towards your degree requirements. The credit allocation, assessment and attendance requirements will be confirmed separately. You can indicate your interest in credit on the application form.</p></details>
                 <details className={styles.faq}><summary>What will I need to apply?<span aria-hidden="true">+</span></summary><p>A short biography, your research interests, and a statement explaining how your questions connect with selfhood and space and what you would like to explore through the Summer School’s dialogue between traditions. The application form includes guidance for each question. Participation costs €150 without ECTS credit or €250 for those seeking credit. Both fees include teaching, refreshments, meals, reception and excursions. The application deadline is 1 February 2027.</p><Link href="/practical-information">Fees &amp; practical information <Arrow /></Link><br /><Link href="/apply">{applicationsOpen ? "Apply now" : "Application information"} <Arrow /></Link></details>
               </div>
             </div>

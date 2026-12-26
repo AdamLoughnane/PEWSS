@@ -379,3 +379,7 @@ Shared links to `/faculty` showed only Felix Ó Murchadha's portrait, because th
 ## Acceptance email ECTS note — 17 December 2026
 
 At Adam's request the acceptance template (`decisionTemplate` in `lib/admin/model.ts`) now includes: “Participants who complete the module requirements will receive a University College Cork transcript awarding ECTS graduate credit. While most institutions accept such credit towards degree requirements, UCC cannot guarantee this; please confirm recognition with your home institution in advance.” Decisions remain manual and editable before sending; already-sent emails are unaffected.
+
+## Eligibility and credit wording — 26 December 2026
+
+At Adam's request the homepage (About section, at-a-glance cards, FAQs) and the Practical Information page now state that the Summer School is open for participation and ECTS credit to graduate students and final-year undergraduates, that credit is awarded by University College Cork, and that participants must check with their home institutions whether it counts towards their degree requirements. "Graduate credit" wording on those pages became "ECTS credit". Credit allocation, attendance and assessment requirements remain unconfirmed. Not yet changed: the Apply page intro and the application form's career-stage options, which do not mention final-year undergraduates.
